@@ -1,13 +1,35 @@
 # tree-sitter-lua-format-string
 
-tree-sitter grammar for Lua's `string.format` syntax. Also works with the equivalent function in [Luau](https://luau.org/).
+[![CI](https://github.com/grammar-grove/tree-sitter-lua-format-string/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-lua-format-string/actions/workflows/ci.yml)
 
-## Showcase
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Lua format string, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-Editor: [Helix](https://helix-editor.com/)
+## Origin
 
-![showcase](./docs/showcase.png)
+Forked from [kpbaks/tree-sitter-lua-format-string](https://codeberg.org/kpbaks/tree-sitter-lua-format-string). Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## References used
+## Use
 
-- https://www.lua.org/manual/5.4/manual.html#pdf-string.format
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream copyright retained.

@@ -1,9 +1,0 @@
-[[language]]
-name = "lua-format-string"
-scope = "source.lua-format-string"
-file-types = []
-injection-regex = "lua-format-string"
-
-[[grammar]]
-name = "lua-format-string"
-source = { git = "https://codeberg.org/kpbaks/tree-sitter-lua-format-string", rev = "402468db7c45d841d3a9f3a7fb283a50636131d8" }

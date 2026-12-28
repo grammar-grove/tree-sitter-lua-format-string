@@ -5,10 +5,9 @@
       "name": "lua-format-string",
       "camelcase": "LuaFormatString",
       "scope": "source.lua-format-string",
-      "file-types": [
-        ".lua-format-string"
-      ],
-      "injection-regex": "^lua-format-string$"
+      "file-types": [".lua-format-string"],
+      "injection-regex": "^lua-format-string$",
+      "title": "Lua format string"
     }
   ],
   "metadata": {
@@ -23,16 +22,7 @@
       }
     ],
     "links": {
-      "repository": "https://codeberg.org/kpbaks/tree-sitter-lua-format-string"
+      "repository": "https://github.com/grammar-grove/tree-sitter-lua-format-string"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }
