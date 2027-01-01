@@ -77,8 +77,17 @@
       "value": "([0-9]|[1-9][0-9])"
     },
     "precision": {
-      "type": "PATTERN",
-      "value": "([0-9]|[1-9][0-9])"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "([0-9]|[1-9][0-9])"
+        },
+        {
+          "type": "PATTERN",
+          "value": "0[0-9]"
+        }
+      ]
     },
     "_width_and_precision": {
       "type": "CHOICE",
@@ -94,20 +103,22 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "STRING",
-                  "value": "."
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "precision"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "."
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "width"
+                      },
+                      "named": true,
+                      "value": "precision"
+                    }
+                  ]
                 },
                 {
                   "type": "BLANK"
@@ -119,6 +130,18 @@
         {
           "type": "SEQ",
           "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "width"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
             {
               "type": "STRING",
               "value": "."

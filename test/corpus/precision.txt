@@ -1,0 +1,96 @@
+==================
+Precision with a leading zero
+==================
+%.08d
+---
+
+(format_string
+  (text)
+  (directive
+    (precision)
+    (conversion_specifier))
+  (text))
+
+==================
+Double zero precision
+==================
+%.00d
+---
+
+(format_string
+  (text)
+  (directive
+    (precision)
+    (conversion_specifier))
+  (text))
+
+==================
+Single-digit precision
+==================
+%.8d
+---
+
+(format_string
+  (text)
+  (directive
+    (precision)
+    (conversion_specifier))
+  (text))
+
+==================
+Two-digit width and precision
+==================
+%12.99d
+---
+
+(format_string
+  (text)
+  (directive
+    (width)
+    (precision)
+    (conversion_specifier))
+  (text))
+
+==================
+Three-digit precision is invalid
+==================
+%.008d
+---
+
+(format_string
+  (text)
+  (directive
+    (precision)
+    (ERROR)
+    (conversion_specifier))
+  (text))
+
+==================
+A leading zero in the precision requires a decimal point
+==================
+%1208d
+---
+
+(format_string
+  (text)
+  (directive
+    (width)
+    (precision)
+    (ERROR)
+    (conversion_specifier))
+  (text))
+
+==================
+Zero flag and width before a zero-padded precision
+==================
+%08.02f
+---
+
+(format_string
+  (text)
+  (directive
+    (flag)
+    (width)
+    (precision)
+    (conversion_specifier))
+  (text))

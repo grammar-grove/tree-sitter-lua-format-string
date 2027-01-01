@@ -36,15 +36,13 @@ module.exports = grammar({
     // NOTE: Lua format string deviates from ISO C sprintf by not allowing asterisk '*' for width and precision.
     // NOTE: "Both width and precision, when present, are limited to two digits" (https://www.lua.org/manual/5.4/manual.html#pdf-string.format:~:text=Both%20width%20and%20precision%2C%20when%20present%2C%20are%20limited%20to%20two%20digits)
     width: ($) => /([0-9]|[1-9][0-9])/,
-    precision: ($) => /([0-9]|[1-9][0-9])/,
+    precision: ($) => choice(/([0-9]|[1-9][0-9])/, /0[0-9]/),
     _width_and_precision: ($) =>
       choice(
-        // %8d
-        // %8.d
-        // %8.2f
-        seq($.width, optional("."), optional($.precision)),
-        // %.2f
-        seq(".", $.precision),
+        // %8d or %8.d. Without a dot, keep the original width-style digit rules.
+        seq($.width, optional(choice(".", alias($.width, $.precision)))),
+        // %.2f or %8.02f
+        seq(optional($.width), ".", $.precision),
       ),
 
     conversion_specifier: (_) =>
